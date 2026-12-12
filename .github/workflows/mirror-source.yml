@@ -1,0 +1,33 @@
+# Keeps the public source copy (AGPL-3.0, section 13) in sync with main.
+# Needs the repository secret SOURCE_MIRROR_TOKEN: a fine-grained token with
+# "Contents: read and write" on RafaelTuber/FeatherPanel only.
+name: Mirror public source
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-source
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push main to the public fork
+        env:
+          TOKEN: ${{ secrets.SOURCE_MIRROR_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret SOURCE_MIRROR_TOKEN is not set"
+            exit 1
+          fi
+          git push --force "https://x-access-token:${TOKEN}@github.com/RafaelTuber/FeatherPanel.git" HEAD:refs/heads/workbestgames
