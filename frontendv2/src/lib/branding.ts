@@ -23,10 +23,11 @@ export const BRAND_NAME = 'WorkBestGames';
 
 /**
  * Where users can download the source code of this modified panel (AGPL-3.0, section 13).
- * Must point to a publicly reachable copy of the code that is running.
+ * Must point to a publicly reachable copy of the code that is running: the public fork,
+ * kept in sync by .github/workflows/mirror-source.yml.
  */
 export const SOURCE_CODE_URL =
-    process.env.NEXT_PUBLIC_SOURCE_CODE_URL || 'https://github.com/RafaelTuber/workbestgames-panel';
+    process.env.NEXT_PUBLIC_SOURCE_CODE_URL || 'https://github.com/RafaelTuber/FeatherPanel/tree/workbestgames';
 
 export function shouldShowPoweredBy(
     settings: Pick<AppSettings, 'branding_show_powered_by'> | null | undefined,
